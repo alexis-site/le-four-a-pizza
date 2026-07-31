@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Four à Pizza - Pizzeria Artisanale à Gondrin</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #d9381e; /* Couleurs chaleureuses et terracotta */
+            --primary-dark: #ad230e;
+            --accent-gold: #e5a93c;
+            --bg-cream: #fdfbf7;
+            --bg-card: #ffffff;
+            --text-dark: #2c221e;
+            --text-muted: #6e655f;
+            --border-color: #ebdcd0;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-nav {
+            background-color: var(--primary-color);
+            color: white !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(217, 56, 30, 0.25);
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-dark) !important;
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(20, 15, 12, 0.65), rgba(20, 15, 12, 0.65)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 0 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-badge i {
+            color: var(--accent-gold);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            text-shadow: 1px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(217, 56, 30, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255,255,255,0.15);
+            color: white;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--text-dark);
+            transform: translateY(-3px);
+        }
+
+        /* --- NOTICE BANNER --- */
+        .alert-banner {
+            max-width: 1100px;
+            margin: -40px auto 4rem auto;
+            position: relative;
+            z-index: 10;
+            background: #fff;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.2rem 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .alert-text strong {
+            display: block;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .alert-text span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img-container {
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(217, 56, 30, 0.3);
+        }
+
+        .about-badge .number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1;
+            display: block;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .feature-item i {
+            color: var(--primary-color);
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-details {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .menu-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .menu-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #f0e6df;
+            color: var(--text-dark);
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-bg {
+            background-color: #f4ede4;
+            position: relative;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .rating-overview {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .rating-num {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .author-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-text {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .owner-reply {
+            background: #faf4ef;
+            padding: 10px 12px;
+            border-left: 3px solid var(--primary-color);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* --- CONTACT & INFO SECTION --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(217, 56, 30, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-details p, .info-details span {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1e1714;
+            color: #d5cbbf;
+            padding: 4rem 2rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #d5cbbf;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0 auto;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8c827a;
+        }
+
+        /* --- RESPONSIVE STYLES --- */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                clip-path: circle(0% at 100% 0);
+                transition: clip-path 0.5s ease-in-out;
+            }
+
+            .nav-links.active {
+                clip-path: circle(140% at 100% 0);
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .alert-banner {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .alert-content {
+                flex-direction: column;
+            }
+            
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
+                <span class="logo-text">Le Four <span>à Pizza</span></span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact & Horaires</a></li>
+                <li><a href="tel:0562681568" class="btn-nav"><i class="fa-solid fa-phone"></i> 05 62 68 15 68</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECTION ACCUEIL (HERO) -->
+    <header id="accueil" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-star"></i> 4.7 / 5 basé sur 94 avis Google
+            </div>
+            <h1>Pizzeria Artisanale au Cœur du Gers</h1>
+            <p>Pizzas authentiques faites maison, cuites au four avec des produits locaux de qualité et un choix de bières d'exception à Gondrin.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-pizza-slice"></i> Découvrir le Menu</a>
+                <a href="tel:0562681568" class="btn btn-secondary"><i class="fa-solid fa-utensils"></i> Réserver une table</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNIÈRE INFORMATION PROPRIÉTAIRE -->
+    <div class="alert-banner">
+        <div class="alert-content">
+            <i class="fa-solid fa-circle-info alert-icon"></i>
+            <div class="alert-text">
+                <strong>Information importante du propriétaire</strong>
+                <span>N'oubliez pas que le service à table se fait uniquement sur réservation. Merci de votre compréhension ! 🍕</span>
+            </div>
+        </div>
+        <a href="tel:0562681568" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem; white-space: nowrap;">Appeler pour réserver</a>
+    </div>
+
+    <!-- SECTION À PROPOS -->
+    <section id="apropos">
+        <div class="about-grid">
+            <div class="about-img-container">
+                <img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?q=80&w=800&auto=format&fit=crop" alt="Préparation de la pâte à pizza" class="about-img">
+                <div class="about-badge">
+                    <span class="number">100%</span>
+                    <span>Artisanal & Frais</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="section-subtitle">Notre Passion</span>
+                <h3>Une tradition gourmande et un accueil chaleureux à Gondrin</h3>
+                <p>Installé au 34 Avenue Jean Moulin, <strong>Le Four à Pizza</strong> vous accueille dans une ambiance conviviale et décontractée. Notre secret ? Une pâte pétrie chaque jour dans la tradition italienne, garnie de produits frais et savoureux.</p>
+                <p>Que vous choisissiez de profiter de notre salle chaleureuse ou d'emporter vos pizzas pour une soirée à la maison, nous mettons tout notre cœur pour vous offrir une expérience culinaire irréprochable.</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i> Repas sur place
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i> Vente à emporter
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-beer-mug-empty"></i> Bières artisanales sélectionnées
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-heart"></i> Ambiance familiale
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION MENU -->
+    <section id="menu" style="background-color: #faf5ef; max-width: 100%; padding: 5rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <span class="section-subtitle">Délicieusement Fait Maison</span>
+                <h2 class="section-title">Notre Menu & Spécialités</h2>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="filterMenu('all')">Tout voir</button>
+                <button class="tab-btn" onclick="filterMenu('classiques')">Pizzas Classiques</button>
+                <button class="tab-btn" onclick="filterMenu('speciales')">Spécialités de la Maison</button>
+                <button class="tab-btn" onclick="filterMenu('desserts')">Desserts & Boissons</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Pizza 1 -->
+                <div class="menu-card" data-category="classiques">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600&auto=format&fit=crop" alt="Pizza Margherita" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4 class="menu-title">La Margherita</h4>
+                            <span class="menu-price">11,00 €</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate artisanale, mozzarella fior di latte, basilic frais, huile d'olive vierge.</p>
+                        <div class="menu-tags">
+                            <span class="tag">Incontournable</span>
+                            <span class="tag">Végétarien</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 2 -->
+                <div class="menu-card" data-category="classiques">
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600&auto=format&fit=crop" alt="Pizza Reine" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4 class="menu-title">La Regina</h4>
+                            <span class="menu-price">13,50 €</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate, mozzarella, jambon blanc supérieur, champignons frais, origan.</p>
+                        <div class="menu-tags">
+                            <span class="tag">Classique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 3 -->
+                <div class="menu-card" data-category="speciales">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" alt="Pizza 4 Fromages" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4 class="menu-title">La Quatro Formaggi</h4>
+                            <span class="menu-price">14,50 €</span>
+                        </div>
+                        <p class="menu-desc">Base crème légère, mozzarella, gorgonzola AOP, chèvre, parmesan affiné.</p>
+                        <div class="menu-tags">
+                            <span class="tag">Gourmand</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 4 -->
+                <div class="menu-card" data-category="speciales">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop" alt="Pizza Calzone" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4 class="menu-title">La Calzone Soufflée</h4>
+                            <span class="menu-price">14,00 €</span>
+                        </div>
+                        <p class="menu-desc">Pizza en chaussons : sauce tomate, mozzarella, jambon, œuf parfait, crème d'ail.</p>
+                        <div class="menu-tags">
+                            <span class="tag">Populaire</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 5 -->
+                <div class="menu-card" data-category="speciales">
+                    <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=600&auto=format&fit=crop" alt="Pizza Gasconne" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4 class="menu-title">La Gasconne</h4>
+                            <span class="menu-price">16,00 €</span>
+                        </div>
+                        <p class="menu-desc">Spécialité locale : crème de canard, mozzarella, effiloché de confit de canard, persillade.</p>
+                        <div class="menu-tags">
+                            <span class="tag">Spécialité Gers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert & Boissons -->
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop" alt="Tiramisu Maison" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4 class="menu-title">Tiramisu Traditionnel</h4>
+                            <span class="menu-price">5,50 €</span>
+                        </div>
+                        <p class="menu-desc">Fait maison selon la recette italienne authentique. Onctueux et généreux.</p>
+                        <div class="menu-tags">
+                            <span class="tag">Fait maison</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?q=80&w=600&auto=format&fit=crop" alt="Sélection de bières" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h4 class="menu-title">Sélection Bières Artisanales</h4>
+                            <span class="menu-price">à p. de 4,50 €</span>
+                        </div>
+                        <p class="menu-desc">Un choix au top de bières locales et belges pour accompagner vos pizzas.</p>
+                        <div class="menu-tags">
+                            <span class="tag">Sélection du chef</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION AVIS GOOGLE -->
+    <section id="avis">
+        <div class="section-header">
+            <span class="section-subtitle">Ce que disent nos clients</span>
+            <h2 class="section-title">Avis & Témoignages</h2>
+        </div>
+
+        <div class="reviews-bg">
+            <div class="rating-overview">
+                <div class="rating-num">4.7</div>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Basé sur 94 avis vérifiés Google Maps</p>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-author">
+                            <div class="avatar">S</div>
+                            <div class="author-info">
+                                <h4>S NG</h4>
+                                <span>Local Guide · 18 avis</span>
+                            </div>
+                        </div>
+                        <div class="stars" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">« Nous avons eu l’occasion de passer une journée sur Gondrin avec ma compagne et nous avons fait une halte pour manger une pizza 🍕 Je recommande vivement Le Four à Pizza ! »</p>
+                    </div>
+                    <div class="owner-reply">
+                        <strong>Réponse du propriétaire :</strong> Merci beaucoup pour tous ces compliments, c'est pour cela que l'on travaille dur chaque jour. À bientôt !
+                    </div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-author">
+                            <div class="avatar" style="background: #388e3c;">E</div>
+                            <div class="author-info">
+                                <h4>Elisa Salat</h4>
+                                <span>5 avis</span>
+                            </div>
+                        </div>
+                        <div class="stars" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">« Très bonnes pizzas faites maison avec de bons produits et avec un choix de bières au top qui peut plaire à tout le monde ! Propriétaire agréable et souriant, Merci encore on reviendra souvent ! »</p>
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-author">
+                            <div class="avatar" style="background: #0288d1;">D</div>
+                            <div class="author-info">
+                                <h4>Damien Alves</h4>
+                                <span>6 avis</span>
+                            </div>
+                        </div>
+                        <div class="stars" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">« Les pizzas sont très bonnes et de bonne qualité. L'accueil est très cool. Une adresse incontournable sur Gondrin. »</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT & INFOS -->
+    <section id="contact">
+        <div class="section-header">
+            <span class="section-subtitle">Où nous trouver</span>
+            <h2 class="section-title">Informations & Réservation</h2>
+        </div>
+
+        <div class="contact-grid">
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="info-details">
+                        <h4>Adresse</h4>
+                        <p>34 Av. Jean Moulin, 32330 Gondrin</p>
+                        <span style="font-size: 0.85rem; color: #8c827a;">Code Plus: V6MP+RV Gondrin</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="info-details">
+                        <h4>Téléphone</h4>
+                        <p><a href="tel:0562681568" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">05 62 68 15 68</a></p>
+                        <span>Pour toute réservation ou commande à emporter</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="info-details">
+                        <h4>Horaires d'ouverture</h4>
+                        <p><strong style="color: #2e7d32;">Ouvert</strong> · Ferme à 20:00</p>
+                        <span style="display: block; margin-top: 4px;">Lundi - Dimanche : 18:00 – 20:00</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-euro-sign"></i>
+                    </div>
+                    <div class="info-details">
+                        <h4>Tarifs & Services</h4>
+                        <p>10–20 € par personne</p>
+                        <span>Sur place (sur réservation) & Vente à emporter</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARTE GOOGLE MAPS EMBEDDED -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2884.281087823521!2d0.2372481!3d43.8860081!2m3!1f0!0f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12aabe21a8a29a0b%3A0x6b83f3e27738bc8f!2s34%20Av.%20Jean%20Moulin%2C%2032330%20Gondrin!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="#" class="footer-logo">Le Four <span>à Pizza</span></a>
+                <p>Votre pizzeria artisanale à Gondrin. Des ingrédients savoureux, une ambiance chaleureuse et la passion de la véritable pizza.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-google"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#menu">Notre Menu</a></li>
+                    <li><a href="#avis">Avis Clients</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><i class="fa-solid fa-angle-right" style="color: var(--primary-color);"></i> Repas sur place (Sur réservation)</li>
+                    <li><i class="fa-solid fa-angle-right" style="color: var(--primary-color);"></i> Vente à emporter</li>
+                    <li><i class="fa-solid fa-angle-right" style="color: var(--primary-color);"></i> Bières & Boissons</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Le Four à Pizza - Gondrin. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTEGRÉ -->
+    <script>
+        // Menu Mobile Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenu.querySelector('i');
+                if(icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Filtrage du Menu
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const cards = document.querySelectorAll('.menu-card');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
